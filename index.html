@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="assets/murugan.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;1,400&family=Tiro+Tamil&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Mukta+Malar:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;1,400&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f6efe3;
@@ -229,6 +229,32 @@ footer a{color:#e8c98a}
 body.inner footer{display:block}
 body:not(.inner) footer{display:none}
 
+/* language switch */
+.langs{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:20px;overflow:hidden;font-size:13px}
+.langs button{background:none;border:0;color:#eadfce;padding:4px 11px;line-height:1.4}
+.langs button[aria-pressed="true"]{background:#fbf3e4;color:var(--ink);font-weight:700}
+.langs button:focus-visible{outline:2px solid var(--turmeric);outline-offset:-2px}
+.welcome-langs{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:rgba(20,12,8,.45)}
+.top .langs{font-size:12px;border-color:#4d3b2e}
+.top .langs button{padding:3px 8px}
+.top .snd{min-width:30px}
+.top .snd.off{opacity:.5;text-decoration:line-through}
+@media (max-width:480px){.top .name{display:none}.top{justify-content:space-between}}
+
+/* per-language type */
+html[lang="hi"] body{font-family:'Mukta','Mukta Malar',system-ui,sans-serif}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] legend,html[lang="hi"] .ask,html[lang="hi"] .plan .card b,html[lang="hi"] .top .name{font-family:'Tiro Devanagari Hindi','Mukta',serif;font-style:normal}
+html[lang="ta"] h1,html[lang="ta"] h2,html[lang="ta"] h3,html[lang="ta"] legend,html[lang="ta"] .ask,html[lang="ta"] .plan .card b,html[lang="ta"] .top .name{font-family:'Tiro Tamil','Mukta Malar',serif;font-style:normal}
+html[lang="ta"] .wrap>h2{font-size:26px}
+html[lang="ta"] .welcome-body h1{font-size:40px}
+/* letter-spacing breaks up Tamil and Devanagari letters */
+html[lang="ta"] .kicker,html[lang="ta"] .group-h,html[lang="ta"] .tag,html[lang="ta"] .vel,
+html[lang="hi"] .kicker,html[lang="hi"] .group-h,html[lang="hi"] .tag{letter-spacing:0}
+.svc .price small{white-space:normal}
+.svc .price .quote{max-width:96px;margin-left:auto}
+/* in Tamil the main label is already Tamil, so hide the Tamil sub-label */
+html[lang="ta"] .board .ta,html[lang="ta"] .info-sec h3 .ta{display:none}
+
 @media (min-width:760px){
   .welcome-body{padding-bottom:56px}
   .welcome-body h1{font-size:60px}
@@ -247,6 +273,7 @@ body:not(.inner) footer{display:none}
 <!-- ═════════ 1. WELCOME ═════════ -->
 <section class="screen on" id="welcome" data-screen="welcome">
   <img class="hero-img" src="assets/murugan.jpg" alt="Baby Murugan seated on a hill with his vel and peacock">
+  <div class="langs welcome-langs" role="group" aria-label="Language"></div>
   <div class="welcome-body">
     <div class="vel ta">முருகா சரணம்</div>
     <h1>Marudhamalai</h1>
@@ -265,7 +292,7 @@ body:not(.inner) footer{display:none}
     </div>
 
     <button class="song" id="songBtnHero" type="button">
-      <span class="dot"></span><span class="lbl">Tap to play “Alagendra Sollukku Muruga”</span>
+      <span class="dot"></span><span class="lbl" data-dyn></span>
     </button>
   </div>
 </section>
@@ -327,7 +354,7 @@ body:not(.inner) footer{display:none}
   <div class="wrap">
     <div class="kicker">Temple information</div>
     <h2>Before you go up the hill</h2>
-    <div class="status" id="openStatus"><i></i><span>Checking…</span></div>
+    <div class="status" id="openStatus"><i></i><span data-dyn></span></div>
 
     <div class="info-sec">
       <h3>Darshan timings <span class="ta">தரிசன நேரம்</span></h3>
@@ -432,7 +459,7 @@ body:not(.inner) footer{display:none}
       <fieldset>
         <legend><span class="step">1</span>Choose services</legend>
         <p class="hint">Pick one or more. Temple rate is what the temple charges; the amount on the right includes our {FEE}% for booking, running around and the WhatsApp updates.</p>
-        <div id="svcList"></div>
+        <div id="svcList" data-dyn></div>
         <div class="err" id="errSvc" hidden>Please pick at least one service.</div>
       </fieldset>
 
@@ -473,7 +500,7 @@ body:not(.inner) footer{display:none}
           <div><label class="f" for="bDate">Date</label><input class="t" type="date" id="bDate" required></div>
           <div><label class="f" for="bPeople">People</label><input class="t" type="number" id="bPeople" min="1" max="200" value="2"></div>
         </div>
-        <div class="err" id="errDate" hidden></div>
+        <div class="err" id="errDate" data-dyn hidden></div>
 
         <div id="prasadamBlock" hidden>
           <label class="f" for="bAddr">Prasadam delivery address <em>(India addresses only — optional)</em></label>
@@ -495,14 +522,14 @@ body:not(.inner) footer{display:none}
           <label class="f" for="bFor">Name(s) for the sankalpam <em>(who the pooja is for)</em></label>
           <input class="t" id="bFor" placeholder="e.g. Karthik, Priya and family">
           <label class="f" for="bStar">Nakshatram <em>(if known)</em></label>
-          <select class="t nak" id="bStar"></select>
+          <select class="t nak" id="bStar" data-dyn></select>
         </div>
 
         <label class="f" for="bNote">Anything else? <em>(optional)</em></label>
         <textarea class="t" id="bNote" placeholder="Elderly parents with us, wheelchair needed, specific timing, etc."></textarea>
       </fieldset>
 
-      <div class="summary" id="bSummary" hidden></div>
+      <div class="summary" id="bSummary" data-dyn hidden></div>
       <button class="wa-btn" type="submit">
         <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>
         Send to us on WhatsApp
@@ -537,7 +564,7 @@ body:not(.inner) footer{display:none}
           <div><label class="f" for="tFrom">Arrival date</label><input class="t" type="date" id="tFrom"></div>
           <div><label class="f" for="tTo">Leaving on</label><input class="t" type="date" id="tTo"></div>
         </div>
-        <div class="err" id="errTrip" hidden></div>
+        <div class="err" id="errTrip" data-dyn hidden></div>
         <div class="two">
           <div><label class="f" for="tAdults">Adults</label><input class="t" type="number" min="1" value="2" id="tAdults"></div>
           <div><label class="f" for="tKids">Children / elders 70+</label><input class="t" type="number" min="0" value="0" id="tKids"></div>
@@ -558,7 +585,7 @@ body:not(.inner) footer{display:none}
         <label class="f" for="tStay">Stay budget</label>
         <select class="t" id="tStay"><option>Simple & clean (₹1,500–2,500/night)</option><option selected>Comfortable (₹3,000–6,000/night)</option><option>Premium hotel</option><option>No stay needed</option></select>
         <label class="f" for="tPooja">Pooja you'd like</label>
-        <select class="t" id="tPooja"></select>
+        <select class="t" id="tPooja" data-dyn></select>
       </fieldset>
 
       <fieldset>
@@ -614,7 +641,7 @@ body:not(.inner) footer{display:none}
         </div>
         <div id="monthDayBlock">
           <label class="f" for="sWhen">Which day each month?</label>
-          <select class="t" id="sWhen"><option>On my nakshatram day</option><option>Krithigai day</option><option>Sashti day</option><option>A fixed date (tell us in notes)</option></select>
+          <select class="t" id="sWhen"><option>On my nakshatram day</option><option>Krithigai day</option><option>Sashti day</option><option>A fixed date (we'll ask you on WhatsApp)</option></select>
         </div>
       </fieldset>
 
@@ -624,12 +651,12 @@ body:not(.inner) footer{display:none}
         <input class="t" id="sFor" placeholder="e.g. Ramesh, Lakshmi, Aditya">
         <div class="err" id="errSFor" hidden>Please enter at least one name.</div>
         <div class="two">
-          <div><label class="f" for="sStar">Nakshatram</label><select class="t nak" id="sStar"></select></div>
+          <div><label class="f" for="sStar">Nakshatram</label><select class="t nak" id="sStar" data-dyn></select></div>
           <div><label class="f" for="sGothram">Gothram <em>(optional)</em></label><input class="t" id="sGothram"></div>
         </div>
         <label class="f" for="sStart">Start from</label>
         <input class="t" type="date" id="sStart">
-        <div class="err" id="errSStart" hidden></div>
+        <div class="err" id="errSStart" data-dyn hidden></div>
       </fieldset>
 
       <fieldset>
@@ -646,7 +673,7 @@ body:not(.inner) footer{display:none}
         <textarea class="t" id="sAddr" placeholder="Name, address, PIN — leave blank if not needed"></textarea>
       </fieldset>
 
-      <div class="summary" id="sSummary"></div>
+      <div class="summary" id="sSummary" data-dyn></div>
       <button class="wa-btn" type="submit">
         <svg viewBox="0 0 24 24"><use href="#waIcon"/></svg>
         Start my pooja plan on WhatsApp
@@ -661,7 +688,7 @@ body:not(.inner) footer{display:none}
   <div class="wrap thanks">
     <div class="ta">நன்றி</div>
     <h2>WhatsApp should be open now</h2>
-    <p class="lede" style="margin-top:8px">Just press <b>send</b> in WhatsApp. We'll reply with confirmation and payment details.</p>
+    <p class="lede" style="margin-top:8px">Just press send in WhatsApp. We'll reply with confirmation and payment details.</p>
     <a class="wa-btn" id="retryWa" href="#" target="_blank" rel="noopener" style="max-width:360px;margin:0 auto">
       <svg viewBox="0 0 24 24"><use href="#waIcon"/></svg> WhatsApp didn't open? Tap here
     </a>
@@ -673,13 +700,14 @@ body:not(.inner) footer{display:none}
 <footer>
   Not the official temple website. We're an independent group of Murugan devotees in Coimbatore who help people book poojas and plan visits.<br>
   Questions? WhatsApp <a href="https://wa.me/919629843122">+91 96298 43122</a> · Temple office <a href="tel:04222574812">0422 257 4812</a><br>
-  A <a href="https://rojeru.in">RoJerU</a> initiative
+  <a href="https://rojeru.in">A RoJerU initiative</a>
 </footer>
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="waIcon" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></symbol>
 </svg>
 
+<script src="assets/i18n.js"></script>
 <script>
 /* ───────────────────────── settings you may want to change ───────────────────────── */
 const WA_NUMBER   = '919629843122';   // where all enquiries land
@@ -691,13 +719,14 @@ const PLANS = {
 };
 // Only poojas above ₹100 are offered for booking. Basic ₹5–₹100 items are listed on the info page only.
 const SERVICES = [
-  { group:'Poojas', id:'kavasam', en:'Thanga Kavasam',          ta:'தங்க கவசம்',         note:'Murugan adorned in the golden armour',                 rate:500  },
-  { group:'Poojas', id:'kala',    en:'Kala Pooja Abhishekam',   ta:'காலபூஜை அபிஷேகம்',   note:'Full abhishekam during one of the daily kala poojas', rate:1500 },
-  { group:'Poojas', id:'ratham',  en:'Thanga Ratham Purappadu', ta:'தங்கரத புறப்பாடு',     note:'Golden chariot procession in your name (evenings)',   rate:2000 },
-  { group:'Annadhanam', id:'anna', en:'Annadhana Kattalai',     ta:'அன்னதான கட்டளை',     note:'Meals for 100 devotees, offered in your name',        rate:3500 },
-  { group:'Help at the temple', id:'darshan', en:'Darshan assistance', ta:'தரிசன உதவி',  note:'Someone meets you, handles counters & queue, helps elders', rate:null },
-  { group:'Help at the temple', id:'visit',   en:'Temple visit arrangement', ta:'பயண ஏற்பாடு', note:'Cab from your hotel / station, up the hill and back', rate:null }
+  { group:'Poojas', id:'kavasam', en:'Thanga Kavasam', hi:'स्वर्ण कवच', ta:'தங்க கவசம்',         note:'Murugan adorned in the golden armour',                 rate:500  },
+  { group:'Poojas', id:'kala',    en:'Kala Pooja Abhishekam', hi:'काल पूजा अभिषेकम',   ta:'காலபூஜை அபிஷேகம்',   note:'Full abhishekam during one of the daily kala poojas', rate:1500 },
+  { group:'Poojas', id:'ratham',  en:'Thanga Ratham Purappadu', hi:'स्वर्ण रथ यात्रा', ta:'தங்கரத புறப்பாடு',     note:'Golden chariot procession in your name (evenings)',   rate:2000 },
+  { group:'Annadhanam', id:'anna', en:'Annadhana Kattalai', hi:'अन्नदान (100 लोग)',     ta:'அன்னதான கட்டளை',     note:'Meals for 100 devotees, offered in your name',        rate:3500 },
+  { group:'Help at the temple', id:'darshan', en:'Darshan assistance', hi:'दर्शन सहायता', ta:'தரிசன உதவி',  note:'Someone meets you, handles counters & queue, helps elders', rate:null },
+  { group:'Help at the temple', id:'visit',   en:'Temple visit arrangement', hi:'मंदिर यात्रा व्यवस्था', ta:'பயண ஏற்பாடு', note:'Cab from your hotel / station, up the hill and back', rate:null }
 ];
+const NAK_HI = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्व फाल्गुनी','उत्तर फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्व भाद्रपद','उत्तर भाद्रपद','रेवती'];
 const NAKSHATRAS = ['Ashwini / அஸ்வினி','Bharani / பரணி','Krittika / கார்த்திகை','Rohini / ரோகிணி','Mrigashira / மிருகசீரிஷம்','Ardra / திருவாதிரை','Punarvasu / புனர்பூசம்','Pushya / பூசம்','Ashlesha / ஆயில்யம்','Magha / மகம்','Purva Phalguni / பூரம்','Uttara Phalguni / உத்திரம்','Hasta / அஸ்தம்','Chitra / சித்திரை','Swati / சுவாதி','Vishakha / விசாகம்','Anuradha / அனுஷம்','Jyeshtha / கேட்டை','Mula / மூலம்','Purva Ashadha / பூராடம்','Uttara Ashadha / உத்திராடம்','Shravana / திருவோணம்','Dhanishta / அவிட்டம்','Shatabhisha / சதயம்','Purva Bhadrapada / பூரட்டாதி','Uttara Bhadrapada / உத்திரட்டாதி','Revati / ரேவதி'];
 
 /* ───────────────────────── helpers ───────────────────────── */
@@ -709,12 +738,73 @@ const val = id => (document.getElementById(id).value || '').trim();
 const radio = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
 const pad = n => String(n).padStart(2,'0');
 const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const niceDate = s => s ? new Date(s + 'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}) : '—';
+const niceDate = s => s ? new Date(s + 'T00:00').toLocaleDateString(LANG + '-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}) : '—';
 const earliest = () => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + MIN_DAYS); return d; };
 const toggle = (el, on) => { (typeof el === 'string' ? $(el) : el).hidden = !on; };
 const track = (name, params) => { try { gtag('event', name, params || {}); } catch(e){} };
 
 let region = null;   // 'india' | 'abroad'
+
+/* ───────────────────────── language ───────────────────────── */
+const LANGS = [['en','English','EN'], ['ta','தமிழ்','தமிழ்'], ['hi','हिंदी','हिंदी']];
+const DICT = { ta:{}, hi:{} };
+(window.I18N_ROWS || []).forEach(([en, ta, hi]) => { DICT.ta[en] = ta; DICT.hi[en] = hi; });
+let LANG = '';
+try { LANG = localStorage.getItem('murugaaa-lang') || ''; } catch(e){}
+if (!LANGS.some(l => l[0] === LANG)){
+  const nav = (navigator.language || '').toLowerCase();
+  LANG = nav.startsWith('ta') ? 'ta' : nav.startsWith('hi') ? 'hi' : 'en';
+}
+// tr('English text', {vars}) gives the text in the chosen language.
+function tr(text, vars){
+  let out = (LANG !== 'en' && DICT[LANG][text]) || text;
+  out = out.replace('{FEE}', Math.round(SERVICE_FEE * 100));
+  if (vars) for (const k in vars) out = out.split('{' + k + '}').join(vars[k]);
+  return out;
+}
+const svcName = s => LANG === 'ta' ? s.ta : LANG === 'hi' ? s.hi : s.en;
+const svcSub  = s => LANG === 'ta' ? s.en : s.ta;
+const nakLabel = i => LANG === 'ta' ? NAKSHATRAS[i].split(' / ')[1] : LANG === 'hi' ? NAK_HI[i] + ' / ' + NAKSHATRAS[i].split(' / ')[1] : NAKSHATRAS[i];
+
+// Static text: every text node keeps its English original and is swapped for the translation.
+// Elements marked data-dyn are rebuilt by code instead.
+const ORIGINAL = new WeakMap();
+function translatePage(){
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('script,style,svg,.ta,[data-dyn]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  let n;
+  while ((n = walker.nextNode())){
+    if (!ORIGINAL.has(n)) ORIGINAL.set(n, n.nodeValue);
+    const orig = ORIGINAL.get(n), key = orig.replace(/\s+/g, ' ').trim();
+    if (!key) continue;
+    n.nodeValue = orig.match(/^\s*/)[0] + tr(key) + orig.match(/\s*$/)[0];
+  }
+  $$('[placeholder]').forEach(el => { if (!el.dataset.ph) el.dataset.ph = el.placeholder; el.placeholder = tr(el.dataset.ph); });
+}
+function paintLangSwitches(){
+  $$('.langs').forEach(box => {
+    const short = box.closest('.top');
+    if (!box.children.length) box.innerHTML = LANGS.map(([code, long, sh]) => `<button type="button" data-lang="${code}" lang="${code}">${short ? sh : long}</button>`).join('');
+    box.setAttribute('aria-label', tr('Language'));
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  });
+}
+function setLang(code){
+  LANG = code;
+  try { localStorage.setItem('murugaaa-lang', code); } catch(e){}
+  document.documentElement.lang = code;
+  translatePage();
+  paintLangSwitches();
+  buildServiceList();
+  syncBookForm(); syncSub(); paintSong(); paintOpenStatus();
+  ['errDate','errTrip','errSStart'].forEach(id => document.getElementById(id).hidden = true);
+  track('language', { lang: code });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]');
+  if (b){ e.stopPropagation(); setLang(b.dataset.lang); }
+}, true);
 
 /* ───────────────────────── song ───────────────────────── */
 const song = $('#song');
@@ -725,8 +815,8 @@ function paintSong(){
   const playing = !song.paused;
   const hero = $('#songBtnHero');
   hero.classList.toggle('playing', playing);
-  hero.querySelector('.lbl').textContent = playing ? '“Alagendra Sollukku Muruga” is playing · tap to pause' : 'Tap to play “Alagendra Sollukku Muruga”';
-  $$('.snd').forEach(b => b.textContent = playing ? '♪ Pause song' : '♪ Play song');
+  hero.querySelector('.lbl').textContent = tr(playing ? '“Alagendra Sollukku Muruga” is playing · tap to pause' : 'Tap to play “Alagendra Sollukku Muruga”');
+  $$('.snd').forEach(b => { b.textContent = '♪'; b.classList.toggle('off', !playing); b.title = tr('Play or pause the song'); b.setAttribute('aria-label', b.title); });
 }
 function playSong(){ return song.play().then(paintSong).catch(paintSong); }
 function toggleSong(){
@@ -754,7 +844,7 @@ function addTopBars(){
     if (s.id === 'welcome') return;
     const bar = document.createElement('div');
     bar.className = 'top';
-    bar.innerHTML = `<button class="back" type="button">← Back</button><span class="name">${TITLES[s.id] || ''}</span><button class="snd" type="button">♪</button>`;
+    bar.innerHTML = `<button class="back" type="button">← Back</button><span class="name">${TITLES[s.id] || ''}</span><span class="langs" role="group"></span><button class="snd" type="button">♪</button>`;
     bar.querySelector('.back').onclick = () => go(BACK[s.id] ? BACK[s.id]() : 'welcome');
     bar.querySelector('.snd').onclick = toggleSong;
     s.prepend(bar);
@@ -793,28 +883,32 @@ function paintOpenStatus(){
   const m = now.getHours() * 60 + now.getMinutes();
   const t = h => h[0]*60 + h[1];
   let open = false, msg;
+  const el = $('#openStatus');
+  if (!el) return;
   if (m >= t([5,30]) && m < t([13,0]))       { open = true;  msg = 'Open now · morning darshan till 1:00 PM'; }
   else if (m >= t([13,0]) && m < t([14,0]))  { msg = 'Afternoon break · reopens at 2:00 PM'; }
   else if (m >= t([14,0]) && m < t([20,30])) { open = true;  msg = 'Open now · evening darshan till 8:30 PM'; }
   else                                        { msg = 'Closed now · opens at 5:30 AM'; }
-  const el = $('#openStatus');
   el.className = 'status ' + (open ? 'open' : 'closed');
-  el.querySelector('span').textContent = msg + ' (India time, ' + now.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}) + ')';
+  el.querySelector('span').textContent = tr(msg) + ' (' + tr('India time') + ', ' + now.toLocaleTimeString(LANG + '-IN',{hour:'numeric',minute:'2-digit'}) + ')';
 }
 
 /* ───────────────────────── build lists ───────────────────────── */
 function buildServiceList(){
+  const checked = $$('input[name="svc"]:checked').map(i => i.value);
+  const keep = ['tPooja','bStar','sStar'].map(id => document.getElementById(id).selectedIndex);
   let html = '', last = '';
   SERVICES.forEach(s => {
-    if (s.group !== last){ html += `<div class="group-h">${s.group}</div>`; last = s.group; }
-    const price = s.rate ? `${inr(withFee(s.rate))}<small>temple ${inr(s.rate)}</small>` : `<small>we'll quote<br>on WhatsApp</small>`;
-    html += `<label class="svc"><input type="checkbox" name="svc" value="${s.id}"><div><b>${s.en}</b><span class="ta">${s.ta}</span><small>${s.note}</small></div><span class="price">${price}</span></label>`;
+    if (s.group !== last){ html += `<div class="group-h">${tr(s.group)}</div>`; last = s.group; }
+    const price = s.rate ? `${inr(withFee(s.rate))}<small>${tr('temple {r}', { r: inr(s.rate) })}</small>` : `<small class="quote">${tr("we'll quote on WhatsApp")}</small>`;
+    html += `<label class="svc"><input type="checkbox" name="svc" value="${s.id}"${checked.includes(s.id) ? ' checked' : ''}><div><b>${svcName(s)}</b><span class="ta">${svcSub(s)}</span><small>${tr(s.note)}</small></div><span class="price">${price}</span></label>`;
   });
   $('#svcList').innerHTML = html;
-  document.querySelector('#book .hint').innerHTML = document.querySelector('#book .hint').innerHTML.replace('{FEE}', Math.round(SERVICE_FEE*100));
-  $('#tPooja').innerHTML = '<option>Help me choose</option>' + SERVICES.filter(s => s.rate).map(s => `<option>${s.en} — ${inr(withFee(s.rate))}</option>`).join('');
-  $$('select.nak').forEach(sel => sel.innerHTML = '<option value="">Don\'t know / skip</option>' + NAKSHATRAS.map(n => `<option>${n}</option>`).join(''));
+  $('#tPooja').innerHTML = `<option>${tr('Help me choose')}</option>` + SERVICES.filter(s => s.rate).map(s => `<option>${svcName(s)} — ${inr(withFee(s.rate))}</option>`).join('');
+  $$('select.nak').forEach(sel => sel.innerHTML = `<option value="">${tr("Don't know / skip")}</option>` + NAKSHATRAS.map((n, i) => `<option value="${n}">${nakLabel(i)}</option>`).join(''));
+  ['tPooja','bStar','sStar'].forEach((id, i) => { if (keep[i] > 0) document.getElementById(id).selectedIndex = keep[i]; });
 }
+const selText = id => { const el = document.getElementById(id); return el.value ? el.options[el.selectedIndex].text : ''; };
 
 /* ───────────────────────── booking form ───────────────────────── */
 function syncBookForm(){
@@ -833,18 +927,18 @@ function syncBookForm(){
   const sum = $('#bSummary');
   if (!picked.length){ sum.hidden = true; return; }
   let total = 0, rows = '';
-  picked.forEach(s => { rows += `<div class="row"><span>${s.en}</span><span>${s.rate ? inr(withFee(s.rate)) : 'to quote'}</span></div>`; total += s.rate ? withFee(s.rate) : 0; });
+  picked.forEach(s => { rows += `<div class="row"><span>${svcName(s)}</span><span>${s.rate ? inr(withFee(s.rate)) : tr('to quote')}</span></div>`; total += s.rate ? withFee(s.rate) : 0; });
   const extra = picked.some(s => !s.rate) || (radio('stay') === 'yes' && outside && !remote);
-  rows += `<div class="row tot"><span>Pooja total${extra ? ' (help &amp; stay quoted separately)' : ''}</span><span>${inr(total)}</span></div>`;
+  rows += `<div class="row tot"><span>${tr('Pooja total')}${extra ? ' ' + tr('(help & stay quoted separately)') : ''}</span><span>${inr(total)}</span></div>`;
   sum.innerHTML = rows; sum.hidden = false;
 }
 $('#bookForm').addEventListener('change', syncBookForm);
 
 function checkDate(id, errId){
   const v = val(id), err = $('#' + errId);
-  if (!v){ err.textContent = 'Please choose a date.'; err.hidden = false; return false; }
+  if (!v){ err.textContent = tr('Please choose a date.'); err.hidden = false; return false; }
   if (new Date(v + 'T00:00') < earliest()){
-    err.textContent = `Poojas need at least ${MIN_DAYS} days' notice. The earliest date we can do is ${niceDate(isoDate(earliest()))}.`;
+    err.textContent = tr("Poojas need at least {n} days' notice. The earliest date we can do is {d}.", { n: MIN_DAYS, d: niceDate(isoDate(earliest())) });
     err.hidden = false; return false;
   }
   err.hidden = true; return true;
@@ -879,24 +973,25 @@ $('#bookForm').addEventListener('submit', e => {
   const remote = abroad && radio('attend') === 'no';
   const outside = radio('outside') === 'yes';
   let total = 0;
-  const lines = picked.map(s => { if (s.rate) total += withFee(s.rate); return `• ${s.en}${s.rate ? ' — ' + inr(withFee(s.rate)) : ' — please quote'}`; });
+  const lines = picked.map(s => { if (s.rate) total += withFee(s.rate); return `• ${svcName(s)} — ${s.rate ? inr(withFee(s.rate)) : tr('please quote')}`; });
+  const L = (label, value) => `*${tr(label)}:* ${value}\n`;
 
-  let msg = `Vanakkam 🙏\nI'd like to book at Marudhamalai.\n\n` +
-    `*Services*\n${lines.join('\n')}\n` + (total ? `Pooja total: ${inr(total)} (incl. service fee)\n` : '') +
-    `\n*Date:* ${niceDate(val('bDate'))}\n*People:* ${val('bPeople') || '—'}\n` +
-    `*Calling from:* ${abroad ? 'Outside India' : 'India'}\n`;
-  if (abroad) msg += `*Attending in person:* ${remote ? 'No — please do it on my behalf' : 'Yes'}\n`;
+  let msg = `${tr('Vanakkam 🙏')}\n${tr("I'd like to book at Marudhamalai.")}\n\n` +
+    `*${tr('Services')}*\n${lines.join('\n')}\n` + (total ? tr('Pooja total: {t} (incl. service fee)', { t: inr(total) }) + '\n' : '') +
+    '\n' + L('Date', niceDate(val('bDate'))) + L('People', val('bPeople') || '—') +
+    L('Calling from', tr(abroad ? 'Outside India' : 'India'));
+  if (abroad) msg += L('Attending in person', tr(remote ? 'No — please do it on my behalf' : 'Yes'));
   if (!remote){
-    msg += `*Coming from outside Coimbatore:* ${outside ? 'Yes' : 'No'}\n`;
-    if (outside) msg += `*Need stay:* ${radio('stay') === 'yes' ? `Yes — ${val('bNights')} night(s), ${val('bRoom')}` : 'No'}\n`;
+    msg += L('Coming from outside Coimbatore', tr(outside ? 'Yes' : 'No'));
+    if (outside) msg += L('Need stay', radio('stay') === 'yes' ? tr('Yes — {n} night(s), {r}', { n: val('bNights'), r: val('bRoom') }) : tr('No'));
   }
-  if (remote && val('bAddr')) msg += `*Prasadam to:* ${val('bAddr')}\n`;
+  if (remote && val('bAddr')) msg += L('Prasadam to', val('bAddr'));
   if (!$('#sankalpaBlock').hidden){
-    msg += `\n*Sankalpam for:* ${val('bFor') || val('bName')}\n*Nakshatram:* ${val('bStar') || 'Not known'}\n`;
+    msg += '\n' + L('Sankalpam for', val('bFor') || val('bName')) + L('Nakshatram', selText('bStar') || tr('Not known'));
   }
-  msg += `\n*Name:* ${val('bName')}\n*WhatsApp:* ${val('bPhone')}\n`;
-  if (val('bNote')) msg += `*Note:* ${val('bNote')}\n`;
-  msg += `\nPlease confirm and share payment details.`;
+  msg += '\n' + L('Name', val('bName')) + L('WhatsApp', val('bPhone'));
+  if (val('bNote')) msg += L('Note', val('bNote'));
+  msg += '\n' + tr('Please confirm and share payment details.');
   sendToWhatsApp(msg, 'booking');
 });
 
@@ -906,23 +1001,24 @@ $('#tripForm').addEventListener('submit', e => {
   const err = $('#errTrip');
   const from = val('tFrom'), to = val('tTo');
   let ok = true;
-  if (!from){ err.textContent = 'Please give us your arrival date (a rough date is fine).'; ok = false; }
-  else if (new Date(from + 'T00:00') < earliest()){ err.textContent = `We need at least ${MIN_DAYS} days to arrange things — earliest arrival we can plan for is ${niceDate(isoDate(earliest()))}.`; ok = false; }
-  else if (to && to < from){ err.textContent = 'Leaving date is before the arrival date.'; ok = false; }
+  if (!from){ err.textContent = tr('Please give us your arrival date (a rough date is fine).'); ok = false; }
+  else if (new Date(from + 'T00:00') < earliest()){ err.textContent = tr('We need at least {n} days to arrange things — earliest arrival we can plan for is {d}.', { n: MIN_DAYS, d: niceDate(isoDate(earliest())) }); ok = false; }
+  else if (to && to < from){ err.textContent = tr('Leaving date is before the arrival date.'); ok = false; }
   err.hidden = ok;
   const okName = need('tName', 'errTName');
   const okPhone = need('tPhone', 'errTPhone', phoneOk);
   if (!ok || !okName || !okPhone) return;
 
-  const needs = $$('input[name="tNeed"]:checked').map(i => '• ' + i.value);
-  const msg = `Vanakkam 🙏\nI'm visiting from abroad and would like you to plan my Marudhamalai trip.\n\n` +
-    `*Arriving at:* ${val('tAirport')}\n*Dates:* ${niceDate(from)} → ${niceDate(to)}\n` +
-    `*Travellers:* ${val('tAdults')} adult(s), ${val('tKids')} child/elder\n\n` +
-    `*Please arrange*\n${needs.join('\n') || '• Help me decide'}\n\n` +
-    `*Stay budget:* ${val('tStay')}\n*Pooja:* ${val('tPooja')}\n\n` +
-    `*Name:* ${val('tName')}\n*Living in:* ${val('tCountry') || '—'}\n*WhatsApp:* ${val('tPhone')}\n` +
-    (val('tNote') ? `*Note:* ${val('tNote')}\n` : '') +
-    `\nPlease send me a plan and quote.`;
+  const needs = $$('input[name="tNeed"]:checked').map(i => '• ' + i.closest('label').querySelector('b').textContent);
+  const L = (label, value) => `*${tr(label)}:* ${value}\n`;
+  const msg = `${tr('Vanakkam 🙏')}\n${tr("I'm visiting from abroad and would like you to plan my Marudhamalai trip.")}\n\n` +
+    L('Arriving at', val('tAirport')) + L('Dates', `${niceDate(from)} → ${niceDate(to)}`) +
+    L('Travellers', tr('{a} adult(s), {k} child/elder', { a: val('tAdults'), k: val('tKids') })) +
+    `\n*${tr('Please arrange')}*\n${needs.join('\n') || '• ' + tr('Help me decide')}\n\n` +
+    L('Stay budget', val('tStay')) + L('Pooja', val('tPooja')) + '\n' +
+    L('Name', val('tName')) + L('Living in', val('tCountry') || '—') + L('WhatsApp', val('tPhone')) +
+    (val('tNote') ? L('Note', val('tNote')) : '') +
+    '\n' + tr('Please send me a plan and quote.');
   sendToWhatsApp(msg, 'trip');
 });
 
@@ -931,7 +1027,7 @@ function syncSub(){
   const p = PLANS[radio('plan')];
   const weekly = radio('plan') === 'weekly';
   toggle('#weekdayBlock', weekly); toggle('#monthDayBlock', !weekly);
-  $('#sSummary').innerHTML = `<div class="row"><span>${p.label}</span><span>${inr(p.price)} ${p.per}</span></div><div class="row"><span style="color:var(--ink-soft)">${weekly ? '4 archanais, every ' + val('sDay') : '1 archanai each month'}</span><span></span></div>`;
+  $('#sSummary').innerHTML = `<div class="row"><span>${tr(p.label)}</span><span>${inr(p.price)} ${tr(p.per)}</span></div><div class="row"><span style="color:var(--ink-soft)">${weekly ? tr('4 archanais, every {d}', { d: val('sDay') }) : tr('1 archanai each month')}</span><span></span></div>`;
 }
 $('#subForm').addEventListener('change', syncSub);
 $('#subForm').addEventListener('submit', e => {
@@ -943,19 +1039,24 @@ $('#subForm').addEventListener('submit', e => {
   if (!okFor || !okStart || !okName || !okPhone) return;
   const weekly = radio('plan') === 'weekly';
   const p = PLANS[radio('plan')];
-  const msg = `Vanakkam 🙏\nI'd like to start a regular pooja at Marudhamalai on my behalf.\n\n` +
-    `*Plan:* ${p.label} — ${inr(p.price)} ${p.per}\n` +
-    `*When:* ${weekly ? 'Every ' + val('sDay') : val('sWhen')}\n*Start from:* ${niceDate(val('sStart'))}\n\n` +
-    `*Sankalpam for:* ${val('sFor')}\n*Nakshatram:* ${val('sStar') || 'Not known'}\n` +
-    (val('sGothram') ? `*Gothram:* ${val('sGothram')}\n` : '') +
-    (val('sAddr') ? `*Prasadam to (India):* ${val('sAddr')}\n` : '') +
-    `\n*Name:* ${val('sName')}\n*Country:* ${val('sCountry') || '—'}\n*WhatsApp:* ${val('sPhone')}\n\nPlease confirm and share payment details.`;
+  const L = (label, value) => `*${tr(label)}:* ${value}\n`;
+  const msg = `${tr('Vanakkam 🙏')}\n${tr("I'd like to start a regular pooja at Marudhamalai on my behalf.")}\n\n` +
+    L('Plan', `${tr(p.label)} — ${inr(p.price)} ${tr(p.per)}`) +
+    L('When', weekly ? tr('Every {d}', { d: val('sDay') }) : val('sWhen')) + L('Start from', niceDate(val('sStart'))) + '\n' +
+    L('Sankalpam for', val('sFor')) + L('Nakshatram', selText('sStar') || tr('Not known')) +
+    (val('sGothram') ? L('Gothram', val('sGothram')) : '') +
+    (val('sAddr') ? L('Prasadam to (India)', val('sAddr')) : '') + '\n' +
+    L('Name', val('sName')) + L('Country', val('sCountry') || '—') + L('WhatsApp', val('sPhone')) +
+    '\n' + tr('Please confirm and share payment details.');
   sendToWhatsApp(msg, 'subscription_' + radio('plan'));
 });
 
 /* ───────────────────────── start ───────────────────────── */
+document.documentElement.lang = LANG;
 buildServiceList();
 addTopBars();
+translatePage();
+paintLangSwitches();
 const minStr = isoDate(earliest());
 ['bDate','tFrom','tTo','sStart'].forEach(id => document.getElementById(id).min = minStr);
 try { region = sessionStorage.getItem('murugaaa-region'); } catch(e){}
