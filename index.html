@@ -711,7 +711,7 @@ const pad = n => String(n).padStart(2,'0');
 const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const niceDate = s => s ? new Date(s + 'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}) : '—';
 const earliest = () => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + MIN_DAYS); return d; };
-const show = (el, on) => { (typeof el === 'string' ? $(el) : el).hidden = !on; };
+const toggle = (el, on) => { (typeof el === 'string' ? $(el) : el).hidden = !on; };
 const track = (name, params) => { try { gtag('event', name, params || {}); } catch(e){} };
 
 let region = null;   // 'india' | 'abroad'
@@ -746,6 +746,7 @@ if (songWanted){
 $('#songBtnHero').addEventListener('click', e => { e.stopPropagation(); setTimeout(toggleSong, 0); });
 
 /* ───────────────────────── navigation ───────────────────────── */
+const BACK = { india:()=>'welcome', abroad:()=>'welcome', info:()=>region||'welcome', book:()=>region||'welcome', trip:()=>'abroad', subscribe:()=>'abroad', sent:()=>region||'welcome' };
 const TITLES = { india:'Marudhamalai', abroad:'Marudhamalai', info:'Temple information', book:'Book a service', trip:'Plan my trip', subscribe:'Pooja plan', sent:'Thank you' };
 
 function addTopBars(){
@@ -754,29 +755,25 @@ function addTopBars(){
     const bar = document.createElement('div');
     bar.className = 'top';
     bar.innerHTML = `<button class="back" type="button">← Back</button><span class="name">${TITLES[s.id] || ''}</span><button class="snd" type="button">♪</button>`;
-    bar.querySelector('.back').onclick = () => history.length > 1 ? history.back() : go('welcome');
+    bar.querySelector('.back').onclick = () => go(BACK[s.id] ? BACK[s.id]() : 'welcome');
     bar.querySelector('.snd').onclick = toggleSong;
     s.prepend(bar);
   });
   paintSong();
 }
 
-function go(id, push = true){
-  if (!document.getElementById(id)) id = 'welcome';
+function show(id){
+  if (!document.getElementById(id) || !document.getElementById(id).classList.contains('screen')) id = 'welcome';
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   document.body.classList.toggle('inner', id !== 'welcome');
-  document.body.dataset.region = region || '';
   applyRegion();
-  if (push) history.pushState({ id, region }, '', id === 'welcome' ? location.pathname : '#' + id);
   window.scrollTo(0, 0);
   if (id === 'info') paintOpenStatus();
   track('screen_view', { screen_name: id, region: region || 'unknown' });
 }
-addEventListener('popstate', e => {
-  const st = e.state || {};
-  if (st.region) region = st.region;
-  go(st.id || (location.hash.slice(1) || 'welcome'), false);
-});
+// Each step is a #hash, so the phone's back button walks back through the steps.
+function go(id){ if (location.hash.slice(1) === id) show(id); else location.hash = id; }
+addEventListener('hashchange', () => show(location.hash.slice(1) || 'welcome'));
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
   if (!b) return;
@@ -823,15 +820,15 @@ function buildServiceList(){
 function syncBookForm(){
   const abroad = region === 'abroad';
   const remote = abroad && radio('attend') === 'no';
-  show('#localBlock', !remote);
+  toggle('#localBlock', !remote);
   const outside = radio('outside') === 'yes';
-  show('#stayBlock', !remote && outside);
-  show('#stayDetails', !remote && outside && radio('stay') === 'yes');
-  show('#prasadamBlock', remote);
+  toggle('#stayBlock', !remote && outside);
+  toggle('#stayDetails', !remote && outside && radio('stay') === 'yes');
+  toggle('#prasadamBlock', remote);
 
   const picked = $$('input[name="svc"]:checked').map(i => SERVICES.find(s => s.id === i.value));
   const hasPooja = picked.some(s => s.rate);
-  show('#sankalpaBlock', hasPooja);
+  toggle('#sankalpaBlock', hasPooja);
 
   const sum = $('#bSummary');
   if (!picked.length){ sum.hidden = true; return; }
@@ -853,7 +850,7 @@ function checkDate(id, errId){
   err.hidden = true; return true;
 }
 function need(id, errId, test = v => v.length > 1){
-  const ok = test(val(id)); show('#' + errId, !ok);
+  const ok = test(val(id)); toggle('#' + errId, !ok);
   if (!ok) document.getElementById(id).focus();
   return ok;
 }
@@ -864,15 +861,14 @@ function sendToWhatsApp(text, kind){
   lastWaUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   $('#retryWa').href = lastWaUrl;
   track('whatsapp_enquiry', { kind, region: region || 'unknown' });
-  const w = window.open(lastWaUrl, '_blank');
-  if (!w) location.href = lastWaUrl;
+  window.open(lastWaUrl, '_blank');
   go('sent');
 }
 
 $('#bookForm').addEventListener('submit', e => {
   e.preventDefault();
   const picked = $$('input[name="svc"]:checked').map(i => SERVICES.find(s => s.id === i.value));
-  show('#errSvc', !picked.length);
+  toggle('#errSvc', !picked.length);
   const okDate = checkDate('bDate', 'errDate');
   const okName = need('bName', 'errName');
   const okPhone = need('bPhone', 'errPhone', phoneOk);
@@ -934,7 +930,7 @@ $('#tripForm').addEventListener('submit', e => {
 function syncSub(){
   const p = PLANS[radio('plan')];
   const weekly = radio('plan') === 'weekly';
-  show('#weekdayBlock', weekly); show('#monthDayBlock', !weekly);
+  toggle('#weekdayBlock', weekly); toggle('#monthDayBlock', !weekly);
   $('#sSummary').innerHTML = `<div class="row"><span>${p.label}</span><span>${inr(p.price)} ${p.per}</span></div><div class="row"><span style="color:var(--ink-soft)">${weekly ? '4 archanais, every ' + val('sDay') : '1 archanai each month'}</span><span></span></div>`;
 }
 $('#subForm').addEventListener('change', syncSub);
@@ -964,9 +960,7 @@ const minStr = isoDate(earliest());
 ['bDate','tFrom','tTo','sStart'].forEach(id => document.getElementById(id).min = minStr);
 try { region = sessionStorage.getItem('murugaaa-region'); } catch(e){}
 syncSub();
-const startAt = location.hash.slice(1);
-history.replaceState({ id: startAt || 'welcome', region }, '', location.href);
-if (startAt && startAt !== 'welcome') go(startAt, false);
+show(location.hash.slice(1) || 'welcome');
 </script>
 </body>
 </html>
