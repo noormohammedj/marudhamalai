@@ -44,7 +44,7 @@ window.I18N_ROWS = [
   ["Airport pick-up & drop, stay, pooja and darshan — all arranged before you land", "விமான நிலையத்தில் அழைத்து வருதல், திரும்ப விடுதல், தங்குமிடம், பூஜை, தரிசனம் — நீங்கள் வந்திறங்கும் முன்பே எல்லாம் தயார்", "एयरपोर्ट पिक-अप और ड्रॉप, ठहरना, पूजा और दर्शन — आपके पहुँचने से पहले सब तैयार"],
   ["For overseas devotees", "வெளிநாட்டு பக்தர்களுக்கு", "विदेश में बसे भक्तों के लिए"],
   ["Regular pooja on my behalf", "என் சார்பில் தொடர்ந்து பூஜை", "मेरी ओर से नियमित पूजा"],
-  ["Weekly or monthly archanai in your family's name — ₹1,500 a month or ₹3,000 for 4 weeks", "உங்கள் குடும்பத்தின் பெயரில் வாராந்திர அல்லது மாதாந்திர அர்ச்சனை — மாதம் ₹1,500 அல்லது 4 வாரங்களுக்கு ₹3,000", "आपके परिवार के नाम से साप्ताहिक या मासिक अर्चना — ₹1,500 प्रति माह या 4 हफ़्तों के ₹3,000"],
+  ["Our team does the pooja for you every week or every month and sends proof on WhatsApp — from $45 a month", "எங்கள் குழுவினர் வாரந்தோறும் அல்லது மாதந்தோறும் உங்களுக்காக பூஜை செய்து, சான்றை WhatsApp-ல் அனுப்புவார்கள் — மாதம் $45 முதல்", "हमारी टीम हर हफ़्ते या हर महीने आपकी ओर से पूजा करती है और सबूत WhatsApp पर भेजती है — $45 प्रति माह से"],
 
   // ── information page ──
   ["Before you go up the hill", "மலை ஏறும் முன் தெரிந்துகொள்ளுங்கள்", "पहाड़ी चढ़ने से पहले"],
@@ -218,14 +218,14 @@ window.I18N_ROWS = [
   // ── pooja plan ──
   ["Regular pooja on your behalf", "உங்கள் சார்பில் தொடர்ந்து பூஜை", "आपकी ओर से नियमित पूजा"],
   ["Murugan's blessing, every week or every month", "ஒவ்வொரு வாரமும் மாதமும் முருகன் அருள்", "हर हफ़्ते या हर महीने मुरुगन का आशीर्वाद"],
-  ["Living far away shouldn't mean missing the temple. We'll do archanai at Marudhamalai in your family's name, with your nakshatram, and send you the receipt photo and prasadam update on WhatsApp each time.", "தொலைவில் வாழ்வதால் கோயிலைத் தவறவிட வேண்டியதில்லை. உங்கள் குடும்பத்தின் பெயரிலும் நட்சத்திரத்திலும் மருதமலையில் அர்ச்சனை செய்து, ஒவ்வொரு முறையும் ரசீது புகைப்படத்தையும் பிரசாத விவரத்தையும் WhatsApp-ல் அனுப்புவோம்.", "दूर रहने का मतलब मंदिर से दूर होना नहीं। हम आपके परिवार के नाम और नक्षत्र से मरुधमलै में अर्चना करेंगे, और हर बार रसीद की फ़ोटो और प्रसाद की जानकारी WhatsApp पर भेजेंगे।"],
+  ["Living far away shouldn't mean missing the temple. A member of the murugaaa team goes to Marudhamalai, does the pooja in your family's name and nakshatram, and sends you photos and the receipt on WhatsApp every time.", "தொலைவில் வாழ்வதால் கோயிலைத் தவறவிட வேண்டியதில்லை. murugaaa குழுவைச் சேர்ந்த ஒருவர் மருதமலைக்குச் சென்று, உங்கள் குடும்பத்தின் பெயரிலும் நட்சத்திரத்திலும் பூஜை செய்து, ஒவ்வொரு முறையும் புகைப்படங்களையும் ரசீதையும் WhatsApp-ல் அனுப்புவார்.", "दूर रहने का मतलब मंदिर से दूर होना नहीं। murugaaa टीम का एक सदस्य मरुधमलै जाकर आपके परिवार के नाम और नक्षत्र से पूजा करेगा, और हर बार फ़ोटो और रसीद WhatsApp पर भेजेगा।"],
   ["Choose a plan", "திட்டத்தைத் தேர்ந்தெடுங்கள்", "योजना चुनें"],
   ["Monthly", "மாதாந்திர", "मासिक"],
   ["/ month", "/ மாதம்", "/ माह"],
-  ["One archanai a month — on your nakshatram day, Krithigai, or a date you choose.", "மாதம் ஒரு அர்ச்சனை: உங்கள் நட்சத்திர நாள், கிருத்திகை, அல்லது நீங்கள் சொல்லும் தேதியில்.", "महीने में एक अर्चना: आपके नक्षत्र के दिन, कृत्तिका पर, या आपकी चुनी तारीख़ को।"],
+  ["One pooja a month — on your nakshatram day, Krithigai, or a date you choose.", "மாதம் ஒரு பூஜை: உங்கள் நட்சத்திர நாள், கிருத்திகை, அல்லது நீங்கள் சொல்லும் தேதியில்.", "महीने में एक पूजा: आपके नक्षत्र के दिन, कृत्तिका पर, या आपकी चुनी तारीख़ को।"],
   ["Weekly", "வாராந்திர", "साप्ताहिक"],
   ["/ 4 weeks", "/ 4 வாரம்", "/ 4 हफ़्ते"],
-  ["One archanai every week (4 a cycle). Most people choose Tuesday — Murugan's day.", "வாரம் ஒரு அர்ச்சனை (ஒரு சுற்றுக்கு 4). பலர் செவ்வாய்க்கிழமையைத் தேர்வு செய்கிறார்கள், முருகனுக்கு உகந்த நாள்.", "हर हफ़्ते एक अर्चना (एक चक्र में 4)। ज़्यादातर लोग मंगलवार चुनते हैं, मुरुगन का दिन।"],
+  ["Four poojas a month, one every week. Most people choose Tuesday — Murugan's day.", "மாதம் நான்கு பூஜைகள், வாரம் ஒன்று. பலர் செவ்வாய்க்கிழமையைத் தேர்வு செய்கிறார்கள், முருகனுக்கு உகந்த நாள்.", "महीने में चार पूजाएँ, हर हफ़्ते एक। ज़्यादातर लोग मंगलवार चुनते हैं, मुरुगन का दिन।"],
   ["Day of the week", "கிழமை", "सप्ताह का दिन"],
   ["Tuesday", "செவ்வாய்", "मंगलवार"],
   ["Friday", "வெள்ளி", "शुक्रवार"],
@@ -250,8 +250,8 @@ window.I18N_ROWS = [
   ["Weekly pooja", "வாராந்திர பூஜை", "साप्ताहिक पूजा"],
   ["per month", "மாதத்திற்கு", "प्रति माह"],
   ["per 4 weeks", "4 வாரங்களுக்கு", "प्रति 4 हफ़्ते"],
-  ["1 archanai each month", "மாதம் 1 அர்ச்சனை", "हर महीने 1 अर्चना"],
-  ["4 archanais, every {d}", "4 அர்ச்சனைகள், ஒவ்வொரு {d}", "4 अर्चनाएँ, हर {d}"],
+  ["1 pooja each month", "மாதம் 1 பூஜை", "हर महीने 1 पूजा"],
+  ["4 poojas a month, every {d}", "மாதம் 4 பூஜைகள், ஒவ்வொரு {d}", "महीने में 4 पूजाएँ, हर {d}"],
   ["Start my pooja plan on WhatsApp", "WhatsApp-ல் பூஜைத் திட்டத்தைத் தொடங்குங்கள்", "WhatsApp पर मेरी पूजा योजना शुरू करें"],
   ["You can pause or stop any time — just message us. First pooja is done at least 2 days after we confirm your payment.", "எப்போது வேண்டுமானாலும் நிறுத்தலாம், எங்களுக்கு மெசேஜ் செய்தால் போதும். கட்டணத்தை உறுதிசெய்த பிறகு குறைந்தது 2 நாட்களில் முதல் பூஜை நடைபெறும்.", "कभी भी रोक या बंद कर सकते हैं, बस हमें मैसेज करें। भुगतान की पुष्टि के कम से कम 2 दिन बाद पहली पूजा होगी।"],
 
@@ -308,5 +308,16 @@ window.I18N_ROWS = [
   ["Plan", "திட்டம்", "योजना"],
   ["When", "எப்போது", "कब"],
   ["Every {d}", "ஒவ்வொரு {d}", "हर {d}"],
-  ["Prasadam to (India)", "பிரசாதம் அனுப்ப (இந்தியா)", "प्रसाद भेजें (भारत)"]
+  ["Prasadam to (India)", "பிரசாதம் அனுப்ப (இந்தியா)", "प्रसाद भेजें (भारत)"],
+  ["Coming soon: Tirumala darshan booking", "விரைவில்: திருமலை தரிசன முன்பதிவு", "जल्द आ रहा है: तिरुमला दर्शन बुकिंग"],
+  ["Tap to get notified on WhatsApp", "WhatsApp-ல் தகவல் பெற தட்டுங்கள்", "WhatsApp पर सूचना पाने के लिए टैप करें"],
+  ["wherever you are", "நீங்கள் எங்கிருந்தாலும்", "आप जहाँ भी हों"],
+  ["Murugan, on Marudhamalai hill", "மருதமலை மேல் முருகன்", "मरुधमलै पहाड़ी पर मुरुगन"],
+  ["You, anywhere in the world", "நீங்கள், உலகில் எங்கிருந்தாலும்", "आप, दुनिया में कहीं भी"],
+  ["Poojas, darshan and stays, arranged on WhatsApp", "பூஜை, தரிசனம், தங்குமிடம் — எல்லாம் WhatsApp-ல் ஏற்பாடு", "पूजा, दर्शन और ठहरना — सब WhatsApp पर तय"],
+  ["Coming soon", "விரைவில்", "जल्द ही"],
+  ["Tirumala darshan booking", "திருமலை தரிசன முன்பதிவு", "तिरुमला दर्शन बुकिंग"],
+  ["We're opening bookings for Tirumala Tirupati next. Tap and we'll message you on WhatsApp the day it opens.", "அடுத்து திருமலை திருப்பதி முன்பதிவுகளைத் தொடங்குகிறோம். தட்டுங்கள், தொடங்கும் நாளில் WhatsApp-ல் தெரிவிக்கிறோம்.", "अगला हम तिरुमला तिरुपति की बुकिंग शुरू कर रहे हैं। टैप करें, जिस दिन शुरू होगी उस दिन हम WhatsApp पर बता देंगे।"],
+  ["Notify me →", "எனக்குத் தெரிவியுங்கள் →", "मुझे बताएँ →"],
+  ["Please tell me when Tirumala darshan booking opens on murugaaa.in.", "murugaaa.in-ல் திருமலை தரிசன முன்பதிவு தொடங்கியதும் எனக்குத் தெரிவியுங்கள்.", "murugaaa.in पर तिरुमला दर्शन बुकिंग शुरू होते ही मुझे बताइए।"]
 ];

@@ -11,40 +11,44 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1b120c">
+<meta name="theme-color" content="#1c004f">
 <title>Marudhamalai Murugan Temple · Coimbatore</title>
 <meta name="description" content="Marudhamalai Arulmigu Subramaniya Swamy Temple, Coimbatore — timings, parking, poojas, annadhanam, and help booking poojas or planning your visit from India or abroad.">
 <meta property="og:title" content="Marudhamalai Murugan Temple · Coimbatore">
 <meta property="og:description" content="Temple timings, parking, poojas — and help booking your pooja or visit.">
-<meta property="og:image" content="https://murugaaa.in/assets/murugan.jpg">
-<link rel="preload" as="image" href="assets/murugan.jpg">
+<meta property="og:image" content="https://murugaaa.in/assets/hero-crayon-2000.jpg">
+<link rel="preload" as="image" href="assets/hero-crayon-2000.webp" imagesrcset="assets/hero-crayon-1100.webp 1100w, assets/hero-crayon-2000.webp 2000w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Mukta+Malar:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;1,400&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Mukta:wght@400;600;700&family=Mukta+Malar:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6efe3;
-  --paper-2:#efe4d2;
-  --ink:#2a1d15;
-  --ink-soft:#6a5446;
-  --line:#dccbb1;
-  --kumkum:#a3271f;
-  --kumkum-dark:#7d1c16;
-  --turmeric:#d99a22;
+  --paper:#f5f3fa;
+  --paper-2:#ebe7f5;
+  --ink:#1c004f;
+  --ink-soft:#5d5479;
+  --line:#d9d3e8;
+  --kumkum:#7126ff;
+  --kumkum-dark:#4c13c9;
+  --turmeric:#9d72ff;
   --leaf:#2f5b3a;
-  --night:#1b120c;
+  --night:#1c004f;
   --wa:#1f8a4c;
+  --grey:#cfcfd5;
+  --crayon:#f8e8cc;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --out:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:'Mukta Malar',system-ui,sans-serif;
+  font-family:'Instrument Sans','Mukta Malar',system-ui,sans-serif;
   font-size:17px;line-height:1.55;
   color:var(--ink);background:var(--paper);
   min-height:100vh;
 }
 .ta{font-family:'Tiro Tamil',serif}
-h1,h2,h3{font-family:'Spectral',Georgia,serif;font-weight:600;line-height:1.2}
+h1,h2,h3{font-family:'Instrument Serif','Mukta Malar',Georgia,serif;font-weight:400;line-height:1.2}
 a{color:var(--kumkum)}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
@@ -54,55 +58,112 @@ button{font:inherit;color:inherit;cursor:pointer}
 .screen.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
-/* ───────── welcome ───────── */
-#welcome{position:relative;background:var(--night);color:#fff;overflow:hidden}
-#welcome.on{display:flex;flex-direction:column;justify-content:flex-end}
-.hero-img{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:60% 35%;
-}
-#welcome::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(20,12,8,.15) 0%,rgba(20,12,8,0) 30%,rgba(20,12,8,.55) 62%,rgba(20,12,8,.92) 100%);
-}
-.welcome-body{
-  position:relative;z-index:2;
-  padding:0 22px calc(28px + env(safe-area-inset-bottom));
-  max-width:560px;width:100%;margin:0 auto;
-}
-.vel{font-size:15px;letter-spacing:.06em;color:#f3cf86;margin-bottom:6px}
-.welcome-body h1{font-size:44px;font-weight:500;letter-spacing:-.01em}
-.welcome-body .sub{font-size:16px;color:#eadfce;margin:4px 0 26px}
-.ask{font-family:'Spectral',serif;font-style:italic;font-size:20px;margin-bottom:12px;color:#fff}
+/* ───────── welcome (home) ───────── */
+#welcome{background:var(--night);color:#fff}
+.ticker{display:block;background:var(--kumkum);color:#fff;text-decoration:none;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600;padding:8px 0}
+.tk-track{display:inline-flex;animation:marquee 26s linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk-track span{padding-right:48px}
+.tk-track span::before{content:"✦";margin-right:12px;color:#c9b5ff}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--crayon);color:var(--ink)}
+.nav>*{animation:nav-item-in .7s var(--spring) both}
+.nav>*:nth-child(2){animation-delay:.08s}.nav>*:nth-child(3){animation-delay:.16s}
+@keyframes nav-item-in{from{opacity:0;transform:translateY(-100%)}}
+.mark{font-family:'Imperial Script',cursive;font-size:34px;line-height:1;color:var(--kumkum);margin-right:auto;text-decoration:none}
+.nav .langs{border-color:rgba(28,0,79,.25);background:none}
+.nav .langs button{color:var(--ink)}
+.nav .langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.nav .snd,.top .snd{font-family:system-ui,'Segoe UI Symbol',sans-serif}
+.nav .snd{background:none;border:1px solid rgba(28,0,79,.25);border-radius:20px;color:var(--ink);font-size:13px;padding:3px 11px;min-width:34px}
+.nav .snd.off{opacity:.45}
+
+.stage{position:relative;overflow:hidden;background:var(--crayon);aspect-ratio:16/9;max-height:max(440px,calc(100vh - 270px));width:100%;
+  --px:0;--py:0;isolation:isolate}
+.stage .ly{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;pointer-events:none;user-select:none;
+  transition:scale .9s var(--spring),opacity .6s var(--out),filter .6s var(--out),translate .5s var(--out);animation:bob 7s ease-in-out infinite}
+.stage .ly-base{translate:calc(var(--px)*-6px) calc(var(--py)*-4px);scale:1.03}
+.stage .ly-m{-webkit-mask-image:linear-gradient(90deg,#000 33%,transparent 41%);mask-image:linear-gradient(90deg,#000 33%,transparent 41%);
+  transform-origin:40% 55%;translate:calc(var(--px)*-6px) calc(var(--py)*-4px);scale:1.03}
+.stage .ly-u{-webkit-mask-image:linear-gradient(270deg,#000 31%,transparent 38%);mask-image:linear-gradient(270deg,#000 31%,transparent 38%);
+  transform-origin:66% 55%;translate:calc(var(--px)*-6px) calc(var(--py)*-4px);scale:1.03}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-.4%)}}
+.stage.focus-m .ly-m{scale:1.08;filter:saturate(1.12)}
+.stage.focus-m .ly-u{filter:grayscale(.9) brightness(1.06) contrast(.9)}
+.stage.focus-u .ly-u{scale:1.08;filter:saturate(1.12)}
+.stage.focus-u .ly-m{filter:grayscale(.9) brightness(1.06) contrast(.9)}
+.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;translate:calc(var(--px)*-8px) calc(var(--py)*-5px)}
+.sparkle .glint{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:.07 1.2;stroke-dashoffset:.07;opacity:.9;animation:glint 3.6s var(--out) infinite}
+.sparkle .glint.g2{animation-delay:1.2s;stroke:#ffe7a3}.sparkle .glint.g3{animation-delay:2.4s;stroke:#c9b5ff}
+@keyframes glint{to{stroke-dashoffset:-1.15}}
+.stage.focus-u .sparkle .glint{animation-direction:reverse}
+.sparkle .tw{fill:#fff;transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+.sparkle .tw:nth-child(2n){animation-delay:.8s}.sparkle .tw:nth-child(3n){animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
+.zone{position:absolute;top:0;bottom:0;width:50%;z-index:2}
+.zone-m{left:0}.zone-u{right:0}
+.cap{position:absolute;z-index:3;bottom:6%;left:50%;max-width:min(440px,80%);text-align:center;
+  background:#fff;color:var(--ink);border-radius:999px;padding:9px 22px 10px;box-shadow:0 12px 30px -14px rgba(28,0,79,.5);
+  opacity:0;transform:translate(-50%,24px) scale(.9);transition:opacity .35s var(--out),transform .7s var(--spring);pointer-events:none}
+.cap b{display:block;font-size:15px;line-height:1.25}
+.cap span{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.3}
+.stage.focus-m .cap-m,.stage.focus-u .cap-u{opacity:1;transform:translate(-50%,0) scale(1)}
+
+.welcome-body{position:relative;max-width:1080px;margin:0 auto;padding:34px 20px calc(36px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:1.15fr 1fr;gap:28px 48px;align-items:start}
+.welcome-body>*{animation:pop-in .9s var(--spring) both}
+.welcome-body>:nth-child(2){animation-delay:.1s}.welcome-body>:nth-child(3){animation-delay:.2s}
+@keyframes pop-in{from{opacity:0;transform:translateY(28px) scale(.97)}}
+.hello .vel{font-size:15px;color:#c9b5ff;margin-bottom:4px}
+.hello h1{font-size:clamp(44px,7vw,84px);font-weight:400;line-height:.98;letter-spacing:-.01em}
+.hello .script{display:block;font-family:'Imperial Script',cursive;color:#b99cff;font-size:.78em;line-height:1.1;margin-top:2px}
+.hello .sub{font-size:16px;color:#d4cbef;margin:12px 0 0}
+.go .ask{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;margin-bottom:12px;color:#fff}
 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.big-choice{
-  background:#fbf3e4;color:var(--ink);border:0;border-radius:6px;
-  padding:14px 14px 13px;text-align:left;
-  box-shadow:0 1px 0 rgba(0,0,0,.25);
-}
+.big-choice{background:#fff;color:var(--ink);border:0;border-radius:14px;padding:16px 16px 15px;text-align:left;
+  transition:transform .5s var(--spring),box-shadow .3s var(--out),background .3s}
 .big-choice b{display:block;font-size:18px;font-weight:700;line-height:1.2}
 .big-choice span{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
-.big-choice:active{transform:translateY(1px)}
+.big-choice b::after{content:"→";display:inline-block;margin-left:6px;transition:transform .5s var(--spring)}
+.big-choice:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.big-choice:hover b::after{transform:translateX(5px)}
 .big-choice.alt{background:var(--kumkum);color:#fff}
-.big-choice.alt span{color:#f6d9d2}
-.song{
-  margin-top:18px;display:flex;align-items:center;gap:10px;
-  font-size:13.5px;color:#d9ccb9;background:none;border:0;padding:4px 0;
-}
-.song .dot{width:8px;height:8px;border-radius:50%;background:#7a6a5c;flex:none}
-.song.playing .dot{background:#f3cf86;animation:pulse 1.4s infinite}
+.big-choice.alt span{color:#e6dbff}
+.big-choice.alt:hover{transform:translateY(-4px) rotate(.6deg)}
+.soon{grid-column:1/-1;display:flex;gap:16px;align-items:center;text-decoration:none;color:#fff;
+  border:1.5px dashed rgba(201,181,255,.6);border-radius:16px;padding:16px 18px;transition:transform .5s var(--spring),background .3s,border-color .3s}
+.soon:hover{transform:translateY(-3px);background:rgba(113,38,255,.18);border-color:#c9b5ff}
+.soon .badge{flex:none;background:#c9b5ff;color:var(--ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;text-transform:uppercase;letter-spacing:.06em}
+.soon b{display:block;font-size:18px}
+.soon span.t{display:block;font-size:14.5px;color:#d4cbef}
+.soon .notify{margin-left:auto;flex:none;font-weight:700;color:#c9b5ff;white-space:nowrap}
+.song{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:#d4cbef;background:none;border:0;padding:4px 0}
+.song .dot{width:8px;height:8px;border-radius:50%;background:#6d5f99;flex:none}
+.song.playing .dot{background:#c9b5ff;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
+@media (max-width:760px){
+  .welcome-body{grid-template-columns:1fr;gap:22px;padding-top:24px}
+  .stage{aspect-ratio:auto;height:min(62vh,520px)}
+  .stage .ly{object-position:var(--pan,15%) 50%;transition:object-position 1.6s var(--out),scale .9s var(--spring),opacity .6s,filter .6s}
+  .stage .ly-m,.stage .ly-u{display:none}
+  .stage .sparkle{display:none}
+  .mark{font-size:28px}
+  .nav{padding:8px 14px}
+  .soon{flex-wrap:wrap}.soon .notify{margin-left:0}
+  .cap{border-radius:14px;padding:7px 14px;bottom:4%;white-space:nowrap}
+  .cap span{display:none}
+}
 
 /* ───────── inner layout ───────── */
 .top{
   position:sticky;top:0;z-index:20;
   display:flex;align-items:center;gap:12px;
-  padding:10px 16px;background:var(--night);color:#efe3d0;
+  padding:10px 16px;background:var(--night);color:#ece6ff;
   font-size:15px;
 }
-.top .back{background:none;border:0;color:#f3cf86;font-size:15px;padding:4px 0}
-.top .name{flex:1;text-align:center;font-family:'Spectral',serif;font-size:16px}
-.top .snd{background:none;border:1px solid #4d3b2e;border-radius:20px;color:#d9ccb9;font-size:12.5px;padding:3px 10px}
+.top .back{background:none;border:0;color:#c9b5ff;font-size:15px;padding:4px 0}
+.top .name{flex:1;text-align:center;font-family:'Instrument Serif',serif;font-size:16px}
+.top .snd{background:none;border:1px solid #3d1d86;border-radius:20px;color:#d4cbef;font-size:12.5px;padding:3px 10px}
 .wrap{max-width:620px;margin:0 auto;padding:26px 18px 60px}
 .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--kumkum);font-weight:700}
 .wrap>h2{font-size:30px;margin:4px 0 8px}
@@ -117,11 +178,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opts{display:flex;flex-direction:column;gap:12px}
 .opt{
   display:grid;grid-template-columns:34px 1fr auto;align-items:start;gap:12px;
-  background:#fffaf1;border:1px solid var(--line);border-radius:6px;
+  background:#fff;border:1px solid var(--line);border-radius:6px;
   padding:16px 16px 15px;text-align:left;width:100%;
 }
 .opt:hover{border-color:var(--ink-soft)}
-.opt .n{font-family:'Spectral',serif;font-size:26px;line-height:1;color:var(--turmeric)}
+.opt .n{font-family:'Instrument Serif',serif;font-size:26px;line-height:1;color:var(--turmeric)}
 .opt b{display:block;font-size:18.5px;line-height:1.25}
 .opt span{display:block;font-size:15px;color:var(--ink-soft);margin-top:3px}
 .opt .arr{color:var(--kumkum);font-size:20px;margin-top:2px}
@@ -130,7 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* notice */
 .notice{
-  border:1.5px solid var(--kumkum);background:#fff4ee;border-radius:6px;
+  border:1.5px solid var(--kumkum);background:#f3edff;border-radius:6px;
   padding:12px 14px;margin-bottom:22px;font-size:15.5px;
 }
 .notice strong{color:var(--kumkum-dark)}
@@ -154,14 +215,14 @@ table.board{width:100%;border-collapse:collapse;font-size:16px}
 .facts b{font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{display:inline-block;border:1px solid var(--ink-soft);border-radius:20px;padding:5px 14px;font-size:14.5px;text-decoration:none;color:var(--ink)}
-.cta-band{background:var(--night);color:#efe3d0;border-radius:6px;padding:18px;margin-top:10px}
+.cta-band{background:var(--night);color:#ece6ff;border-radius:6px;padding:18px;margin-top:10px}
 .cta-band h3{color:#fff;font-size:21px;margin-bottom:4px}
-.cta-band p{font-size:15px;color:#cbbba6;margin-bottom:12px}
+.cta-band p{font-size:15px;color:#cfc8e6;margin-bottom:12px}
 
 /* form */
 fieldset{border:0;margin-bottom:26px}
-legend{font-family:'Spectral',serif;font-size:21px;font-weight:600;margin-bottom:4px;display:flex;gap:10px;align-items:baseline}
-legend .step{font-size:14px;color:var(--kumkum);font-family:'Mukta Malar';font-weight:700}
+legend{font-family:'Instrument Serif',serif;font-size:21px;font-weight:600;margin-bottom:4px;display:flex;gap:10px;align-items:baseline}
+legend .step{font-size:14px;color:var(--kumkum);font-family:'Instrument Sans','Mukta Malar';font-weight:700}
 .hint{font-size:14.5px;color:var(--ink-soft);margin-bottom:12px}
 .svc{
   display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;
@@ -178,7 +239,7 @@ label.f{display:block;font-weight:600;font-size:15.5px;margin:14px 0 5px}
 label.f em{font-style:normal;font-weight:400;color:var(--ink-soft);font-size:14px}
 input.t,select.t,textarea.t{
   width:100%;font:inherit;font-size:16.5px;color:var(--ink);
-  background:#fffdf8;border:1px solid #cdb999;border-radius:5px;padding:10px 12px;
+  background:#fff;border:1px solid #c9c1dd;border-radius:5px;padding:10px 12px;
 }
 textarea.t{min-height:80px;resize:vertical}
 input.t:focus,select.t:focus,textarea.t:focus{outline:2px solid var(--turmeric);outline-offset:0;border-color:var(--turmeric)}
@@ -187,21 +248,21 @@ input.t:focus,select.t:focus,textarea.t:focus{outline:2px solid var(--turmeric);
 .seg label{flex:1;min-width:96px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg span{
-  display:block;text-align:center;padding:10px 8px;border:1px solid #cdb999;border-radius:5px;
-  background:#fffdf8;font-weight:600;font-size:15.5px;cursor:pointer;line-height:1.25;
+  display:block;text-align:center;padding:10px 8px;border:1px solid #c9c1dd;border-radius:5px;
+  background:#fff;font-weight:600;font-size:15.5px;cursor:pointer;line-height:1.25;
 }
 .seg span small{display:block;font-weight:400;font-size:13px;color:var(--ink-soft)}
 .seg input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
-.seg input:checked + span small{color:#d8c8b4}
+.seg input:checked + span small{color:#d6cdf0}
 .seg input:focus-visible + span{outline:2px solid var(--turmeric)}
 .reveal{border-left:3px solid var(--turmeric);padding-left:14px;margin-top:6px}
 .err{color:var(--kumkum);font-size:14px;margin-top:4px}
 .plan{display:block;cursor:pointer;margin-bottom:12px}
 .plan input{position:absolute;opacity:0}
-.plan .card{border:1.5px solid var(--line);border-radius:6px;padding:16px;background:#fffaf1}
-.plan input:checked + .card{border-color:var(--kumkum);background:#fff4ee;box-shadow:inset 4px 0 0 var(--kumkum)}
+.plan .card{border:1.5px solid var(--line);border-radius:6px;padding:16px;background:#fff}
+.plan input:checked + .card{border-color:var(--kumkum);background:#f3edff;box-shadow:inset 4px 0 0 var(--kumkum)}
 .plan .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.plan .card b{font-family:'Spectral',serif;font-size:21px}
+.plan .card b{font-family:'Instrument Serif',serif;font-size:21px}
 .plan .card .amt{font-size:22px;font-weight:700;color:var(--kumkum)}
 .plan .card .amt small{font-size:13px;color:var(--ink-soft);font-weight:400}
 .plan .card p{font-size:15px;color:var(--ink-soft);margin-top:4px}
@@ -222,31 +283,30 @@ input.t:focus,select.t:focus,textarea.t:focus{outline:2px solid var(--turmeric);
 .thanks .ta{font-size:30px;color:var(--kumkum);margin-bottom:6px}
 
 footer{
-  background:var(--night);color:#a8988a;font-size:13.5px;line-height:1.6;
+  background:var(--night);color:#a69cc4;font-size:13.5px;line-height:1.6;
   padding:26px 18px calc(30px + env(safe-area-inset-bottom));text-align:center;
 }
-footer a{color:#e8c98a}
+footer a{color:#c9b5ff}
 body.inner footer{display:block}
 body:not(.inner) footer{display:none}
 
 /* language switch */
 .langs{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:20px;overflow:hidden;font-size:13px}
-.langs button{background:none;border:0;color:#eadfce;padding:4px 11px;line-height:1.4}
-.langs button[aria-pressed="true"]{background:#fbf3e4;color:var(--ink);font-weight:700}
+.langs button{background:none;border:0;color:#ece6ff;padding:4px 11px;line-height:1.4}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700}
 .langs button:focus-visible{outline:2px solid var(--turmeric);outline-offset:-2px}
-.welcome-langs{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:rgba(20,12,8,.45)}
-.top .langs{font-size:12px;border-color:#4d3b2e}
+.top .langs{font-size:12px;border-color:#3d1d86}
 .top .langs button{padding:3px 8px}
 .top .snd{min-width:30px}
-.top .snd.off{opacity:.5;text-decoration:line-through}
+.top .snd.off{opacity:.45}
 @media (max-width:480px){.top .name{display:none}.top{justify-content:space-between}}
 
 /* per-language type */
 html[lang="hi"] body{font-family:'Mukta','Mukta Malar',system-ui,sans-serif}
-html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] legend,html[lang="hi"] .ask,html[lang="hi"] .plan .card b,html[lang="hi"] .top .name{font-family:'Tiro Devanagari Hindi','Mukta',serif;font-style:normal}
-html[lang="ta"] h1,html[lang="ta"] h2,html[lang="ta"] h3,html[lang="ta"] legend,html[lang="ta"] .ask,html[lang="ta"] .plan .card b,html[lang="ta"] .top .name{font-family:'Tiro Tamil','Mukta Malar',serif;font-style:normal}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] legend,html[lang="hi"] .ask,html[lang="hi"] .cap b,html[lang="hi"] .plan .card b,html[lang="hi"] .top .name{font-family:'Tiro Devanagari Hindi','Mukta',serif;font-style:normal}
+html[lang="ta"] h1,html[lang="ta"] h2,html[lang="ta"] h3,html[lang="ta"] legend,html[lang="ta"] .ask,html[lang="ta"] .cap b,html[lang="ta"] .plan .card b,html[lang="ta"] .top .name{font-family:'Tiro Tamil','Mukta Malar',serif;font-style:normal}
 html[lang="ta"] .wrap>h2{font-size:26px}
-html[lang="ta"] .welcome-body h1{font-size:40px}
+html[lang="ta"] .hello h1{font-size:clamp(36px,5.4vw,64px)}
 /* letter-spacing breaks up Tamil and Devanagari letters */
 html[lang="ta"] .kicker,html[lang="ta"] .group-h,html[lang="ta"] .tag,html[lang="ta"] .vel,
 html[lang="hi"] .kicker,html[lang="hi"] .group-h,html[lang="hi"] .tag{letter-spacing:0}
@@ -255,14 +315,39 @@ html[lang="hi"] .kicker,html[lang="hi"] .group-h,html[lang="hi"] .tag{letter-spa
 /* in Tamil the main label is already Tamil, so hide the Tamil sub-label */
 html[lang="ta"] .board .ta,html[lang="ta"] .info-sec h3 .ta{display:none}
 
-@media (min-width:760px){
-  .welcome-body{padding-bottom:56px}
-  .welcome-body h1{font-size:60px}
-  .choice-row{max-width:520px}
-}
 @media (max-width:360px){
-  .welcome-body h1{font-size:38px}
   .two{grid-template-columns:1fr}
+}
+
+/* ───────── motion ───────── */
+.screen.on{animation:none}
+.screen.on .wrap>*{animation:pop-in .8s var(--spring) both;animation-delay:calc(var(--i,0)*60ms + 80ms)}
+.top>*{animation:nav-item-in .6s var(--spring) both}
+.top>:nth-child(2){animation-delay:.05s}.top>:nth-child(3){animation-delay:.1s}.top>:nth-child(4){animation-delay:.15s}
+.wrap>h2{position:relative;display:inline-block}
+.scribble{display:block;width:100%;height:12px;margin-top:2px;overflow:visible}
+.scribble path{fill:none;stroke:var(--kumkum);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#crayonF)}
+.screen.on .scribble path{animation:draw 1s var(--out) .45s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.opt,.plan .card,.wa-btn,.pill,.cta-band,.seg span{transition:transform .5s var(--spring),box-shadow .3s var(--out),border-color .3s,background .3s}
+.opt{border-radius:14px}
+.opt:hover{transform:translateY(-3px);border-color:var(--kumkum);box-shadow:0 14px 28px -16px rgba(113,38,255,.55)}
+.opt .arr{transition:transform .5s var(--spring)}
+.opt:hover .arr{transform:translateX(6px)}
+.plan .card{border-radius:14px}
+.plan:hover .card{transform:translateY(-2px)}
+.wa-btn{border-radius:999px}
+.wa-btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 14px 26px -14px rgba(31,138,76,.8)}
+.pill:hover{transform:translateY(-2px);border-color:var(--kumkum);color:var(--kumkum)}
+.seg span:hover{transform:translateY(-1px)}
+.notice,.soft,.summary,.cta-band,input.t,select.t,textarea.t,.seg span{border-radius:12px}
+::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .7s var(--spring) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-18px) scale(.985)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(36px) scale(1.015)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}
+  .scribble path{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -272,29 +357,54 @@ html[lang="ta"] .board .ta,html[lang="ta"] .info-sec h3 .ta{display:none}
 
 <!-- ═════════ 1. WELCOME ═════════ -->
 <section class="screen on" id="welcome" data-screen="welcome">
-  <img class="hero-img" src="assets/murugan.jpg" alt="Baby Murugan seated on a hill with his vel and peacock">
-  <div class="langs welcome-langs" role="group" aria-label="Language"></div>
-  <div class="welcome-body">
-    <div class="vel ta">முருகா சரணம்</div>
-    <h1>Marudhamalai</h1>
-    <p class="sub">Arulmigu Subramaniya Swamy Thirukkoil, Coimbatore</p>
-
-    <p class="ask">Vanakkam. Where are you writing to us from?</p>
-    <div class="choice-row">
-      <button class="big-choice" data-go="india" data-region="india">
-        <b>I'm in India</b>
-        <span>Visiting soon, or need a pooja done</span>
-      </button>
-      <button class="big-choice alt" data-go="abroad" data-region="abroad">
-        <b>Outside India</b>
-        <span>NRI / overseas devotees</span>
-      </button>
-    </div>
-
-    <button class="song" id="songBtnHero" type="button">
-      <span class="dot"></span><span class="lbl" data-dyn></span>
-    </button>
+  <a class="ticker notify-link" href="https://wa.me/919629843122" target="_blank" rel="noopener">
+    <span class="tk-track"><span>Coming soon: Tirumala darshan booking</span><span>Tap to get notified on WhatsApp</span><span>Coming soon: Tirumala darshan booking</span><span>Tap to get notified on WhatsApp</span></span>
+  </a>
+  <header class="nav">
+    <a class="mark" href="#welcome" aria-label="murugaaa.in home">murugaaa.in</a>
+    <span class="langs welcome-langs" role="group" aria-label="Language"></span>
+    <button class="snd" type="button">♪</button>
+  </header>
+  <div class="stage" id="stage">
+    <img class="ly ly-base" src="assets/hero-crayon-2000.webp" srcset="assets/hero-crayon-1100.webp 1100w, assets/hero-crayon-2000.webp 2000w" sizes="100vw" alt="Crayon drawing: Murugan with his vel and peacock on one side, a young man reaching out on the other, joined by a ribbon that says murugaaa.in" fetchpriority="high">
+    <img class="ly ly-m" src="assets/hero-crayon-2000.webp" srcset="assets/hero-crayon-1100.webp 1100w, assets/hero-crayon-2000.webp 2000w" sizes="100vw" alt="" aria-hidden="true">
+    <img class="ly ly-u" src="assets/hero-crayon-2000.webp" srcset="assets/hero-crayon-1100.webp 1100w, assets/hero-crayon-2000.webp 2000w" sizes="100vw" alt="" aria-hidden="true">
+    <svg class="sparkle" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="glint" pathLength="1" d="M470 300 C560 228 640 352 720 296 S880 236 990 330"/>
+      <path class="glint g2" pathLength="1" d="M462 352 C548 300 650 404 740 350 S900 300 1000 372"/>
+      <path class="glint g3" pathLength="1" d="M480 250 C566 196 650 300 730 250 S880 200 960 268"/>
+      <path class="tw" d="M622 172 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/>
+      <path class="tw" d="M976 250 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+      <path class="tw" d="M668 418 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+      <path class="tw" d="M532 248 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+      <path class="tw" d="M770 420 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+    </svg>
+    <div class="zone zone-m" data-side="m"></div>
+    <div class="zone zone-u" data-side="u"></div>
+    <div class="cap cap-m"><b>Murugan, on Marudhamalai hill</b><span>Arulmigu Subramaniya Swamy Thirukkoil, Coimbatore</span></div>
+    <div class="cap cap-u"><b>You, anywhere in the world</b><span>Poojas, darshan and stays, arranged on WhatsApp</span></div>
   </div>
+  <div class="welcome-body">
+    <div class="hello">
+      <div class="vel ta">முருகா சரணம்</div>
+      <h1>Marudhamalai<span class="script">wherever you are</span></h1>
+      <p class="sub">Arulmigu Subramaniya Swamy Thirukkoil, Coimbatore</p>
+    </div>
+    <div class="go">
+      <p class="ask">Vanakkam. Where are you writing to us from?</p>
+      <div class="choice-row">
+        <button class="big-choice" data-go="india" data-region="india"><b>I'm in India</b><span>Visiting soon, or need a pooja done</span></button>
+        <button class="big-choice alt" data-go="abroad" data-region="abroad"><b>Outside India</b><span>NRI / overseas devotees</span></button>
+      </div>
+      <button class="song" id="songBtnHero" type="button"><span class="dot"></span><span class="lbl" data-dyn></span></button>
+    </div>
+    <a class="soon notify-link" href="https://wa.me/919629843122" target="_blank" rel="noopener">
+      <span class="badge">Coming soon</span>
+      <span><b>Tirumala darshan booking</b><span class="t">We're opening bookings for Tirumala Tirupati next. Tap and we'll message you on WhatsApp the day it opens.</span></span>
+      <span class="notify">Notify me →</span>
+    </a>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crayonF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 </section>
 
 <!-- ═════════ 2a. INDIA: what do you need ═════════ -->
@@ -342,7 +452,7 @@ html[lang="ta"] .board .ta,html[lang="ta"] .info-sec h3 .ta{display:none}
       </button>
       <button class="opt extra" data-go="subscribe">
         <span class="n">4</span>
-        <div><span class="tag">For overseas devotees</span><b>Regular pooja on my behalf</b><span>Weekly or monthly archanai in your family's name — ₹1,500 a month or ₹3,000 for 4 weeks</span></div>
+        <div><span class="tag">For overseas devotees</span><b>Regular pooja on my behalf</b><span>Our team does the pooja for you every week or every month and sends proof on WhatsApp — from $45 a month</span></div>
         <span class="arr">→</span>
       </button>
     </div>
@@ -616,7 +726,7 @@ html[lang="ta"] .board .ta,html[lang="ta"] .info-sec h3 .ta{display:none}
   <div class="wrap">
     <div class="kicker">Regular pooja on your behalf</div>
     <h2>Murugan's blessing, every week or every month</h2>
-    <p class="lede">Living far away shouldn't mean missing the temple. We'll do archanai at Marudhamalai in your family's name, with your nakshatram, and send you the receipt photo and prasadam update on WhatsApp each time.</p>
+    <p class="lede">Living far away shouldn't mean missing the temple. A member of the murugaaa team goes to Marudhamalai, does the pooja in your family's name and nakshatram, and sends you photos and the receipt on WhatsApp every time.</p>
 
     <form id="subForm" novalidate>
       <fieldset>
@@ -624,15 +734,15 @@ html[lang="ta"] .board .ta,html[lang="ta"] .info-sec h3 .ta{display:none}
         <label class="plan">
           <input type="radio" name="plan" value="monthly" checked>
           <div class="card">
-            <div class="row"><b>Monthly</b><span class="amt">₹1,500 <small>/ month</small></span></div>
-            <p>One archanai a month — on your nakshatram day, Krithigai, or a date you choose.</p>
+            <div class="row"><b>Monthly</b><span class="amt">$45 <small>/ month</small></span></div>
+            <p>One pooja a month — on your nakshatram day, Krithigai, or a date you choose.</p>
           </div>
         </label>
         <label class="plan">
           <input type="radio" name="plan" value="weekly">
           <div class="card">
-            <div class="row"><b>Weekly</b><span class="amt">₹3,000 <small>/ 4 weeks</small></span></div>
-            <p>One archanai every week (4 a cycle). Most people choose Tuesday — Murugan's day.</p>
+            <div class="row"><b>Weekly</b><span class="amt">$60 <small>/ month</small></span></div>
+            <p>Four poojas a month, one every week. Most people choose Tuesday — Murugan's day.</p>
           </div>
         </label>
         <div id="weekdayBlock" hidden>
@@ -714,8 +824,8 @@ const WA_NUMBER   = '919629843122';   // where all enquiries land
 const SERVICE_FEE = 0.30;             // our coordination fee on top of temple rates
 const MIN_DAYS    = 2;                // minimum advance notice for any pooja
 const PLANS = {
-  monthly: { label: 'Monthly pooja', price: 1500, per: 'per month' },
-  weekly:  { label: 'Weekly pooja',  price: 3000, per: 'per 4 weeks' }
+  monthly: { label: 'Monthly pooja', price: 45, per: 'per month' },   // US dollars, 1 pooja a month
+  weekly:  { label: 'Weekly pooja',  price: 60, per: 'per month' }    // US dollars, 4 poojas a month
 };
 // Only poojas above ₹100 are offered for booking. Basic ₹5–₹100 items are listed on the info page only.
 const SERVICES = [
@@ -732,6 +842,7 @@ const NAKSHATRAS = ['Ashwini / அஸ்வினி','Bharani / பரணி','
 /* ───────────────────────── helpers ───────────────────────── */
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const usd = n => 'US$' + n;
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const withFee = r => Math.round(r * (1 + SERVICE_FEE) / 10) * 10;
 const val = id => (document.getElementById(id).value || '').trim();
@@ -784,7 +895,7 @@ function translatePage(){
 }
 function paintLangSwitches(){
   $$('.langs').forEach(box => {
-    const short = box.closest('.top');
+    const short = box.closest('.top, .nav');
     if (!box.children.length) box.innerHTML = LANGS.map(([code, long, sh]) => `<button type="button" data-lang="${code}" lang="${code}">${short ? sh : long}</button>`).join('');
     box.setAttribute('aria-label', tr('Language'));
     box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
@@ -797,7 +908,7 @@ function setLang(code){
   translatePage();
   paintLangSwitches();
   buildServiceList();
-  syncBookForm(); syncSub(); paintSong(); paintOpenStatus();
+  syncBookForm(); syncSub(); paintSong(); paintOpenStatus(); paintNotify();
   ['errDate','errTrip','errSStart'].forEach(id => document.getElementById(id).hidden = true);
   track('language', { lang: code });
 }
@@ -834,6 +945,7 @@ if (songWanted){
   ['pointerdown','keydown','touchstart'].forEach(e => addEventListener(e, kick, true));
 }
 $('#songBtnHero').addEventListener('click', e => { e.stopPropagation(); setTimeout(toggleSong, 0); });
+$('#welcome .nav .snd').addEventListener('click', e => { e.stopPropagation(); setTimeout(toggleSong, 0); });
 
 /* ───────────────────────── navigation ───────────────────────── */
 const BACK = { india:()=>'welcome', abroad:()=>'welcome', info:()=>region||'welcome', book:()=>region||'welcome', trip:()=>'abroad', subscribe:()=>'abroad', sent:()=>region||'welcome' };
@@ -852,13 +964,20 @@ function addTopBars(){
   paintSong();
 }
 
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shownOnce = false;
 function show(id){
   if (!document.getElementById(id) || !document.getElementById(id).classList.contains('screen')) id = 'welcome';
-  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-  document.body.classList.toggle('inner', id !== 'welcome');
-  applyRegion();
-  window.scrollTo(0, 0);
-  if (id === 'info') paintOpenStatus();
+  const swap = () => {
+    $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+    document.body.classList.toggle('inner', id !== 'welcome');
+    applyRegion();
+    window.scrollTo(0, 0);
+    if (id === 'info') paintOpenStatus();
+  };
+  // Shopify-style page change: old page lifts away, new one springs in.
+  if (shownOnce && document.startViewTransition && !REDUCED){ const t = document.startViewTransition(swap); t.ready.catch(() => {}); t.finished.catch(() => {}); } else swap();
+  shownOnce = true;
   track('screen_view', { screen_name: id, region: region || 'unknown' });
 }
 // Each step is a #hash, so the phone's back button walks back through the steps.
@@ -1027,7 +1146,7 @@ function syncSub(){
   const p = PLANS[radio('plan')];
   const weekly = radio('plan') === 'weekly';
   toggle('#weekdayBlock', weekly); toggle('#monthDayBlock', !weekly);
-  $('#sSummary').innerHTML = `<div class="row"><span>${tr(p.label)}</span><span>${inr(p.price)} ${tr(p.per)}</span></div><div class="row"><span style="color:var(--ink-soft)">${weekly ? tr('4 archanais, every {d}', { d: val('sDay') }) : tr('1 archanai each month')}</span><span></span></div>`;
+  $('#sSummary').innerHTML = `<div class="row"><span>${tr(p.label)}</span><span>${usd(p.price)} ${tr(p.per)}</span></div><div class="row"><span style="color:var(--ink-soft)">${weekly ? tr('4 poojas a month, every {d}', { d: val('sDay') }) : tr('1 pooja each month')}</span><span></span></div>`;
 }
 $('#subForm').addEventListener('change', syncSub);
 $('#subForm').addEventListener('submit', e => {
@@ -1041,7 +1160,7 @@ $('#subForm').addEventListener('submit', e => {
   const p = PLANS[radio('plan')];
   const L = (label, value) => `*${tr(label)}:* ${value}\n`;
   const msg = `${tr('Vanakkam 🙏')}\n${tr("I'd like to start a regular pooja at Marudhamalai on my behalf.")}\n\n` +
-    L('Plan', `${tr(p.label)} — ${inr(p.price)} ${tr(p.per)}`) +
+    L('Plan', `${tr(p.label)} — ${usd(p.price)} ${tr(p.per)}`) +
     L('When', weekly ? tr('Every {d}', { d: val('sDay') }) : val('sWhen')) + L('Start from', niceDate(val('sStart'))) + '\n' +
     L('Sankalpam for', val('sFor')) + L('Nakshatram', selText('sStar') || tr('Not known')) +
     (val('sGothram') ? L('Gothram', val('sGothram')) : '') +
@@ -1050,6 +1169,46 @@ $('#subForm').addEventListener('submit', e => {
     '\n' + tr('Please confirm and share payment details.');
   sendToWhatsApp(msg, 'subscription_' + radio('plan'));
 });
+
+/* ───────────────────────── home stage + motion ───────────────────────── */
+function paintNotify(){
+  const text = tr('Vanakkam 🙏') + '\n' + tr('Please tell me when Tirumala darshan booking opens on murugaaa.in.');
+  $$('.notify-link').forEach(a => a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text));
+}
+document.addEventListener('click', e => { if (e.target.closest('.notify-link')) track('tirumala_notify'); });
+
+(function stage(){
+  const st = $('#stage');
+  const touch = matchMedia('(hover: none)');
+  const focus = side => { st.classList.toggle('focus-m', side === 'm'); st.classList.toggle('focus-u', side === 'u'); st.style.setProperty('--pan', side === 'u' ? '88%' : '15%'); };
+  $$('#stage .zone').forEach(z => {
+    z.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stopAuto(); focus(z.dataset.side); } });
+    z.addEventListener('click', () => { stopAuto(); focus(z.dataset.side); });
+  });
+  st.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') focus(''); });
+  st.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || REDUCED) return;
+    const r = st.getBoundingClientRect();
+    st.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    st.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+  // On phones there is no hover, so the stage gently swaps between Murugan and you.
+  let timer = null, side = 'm';
+  function stopAuto(){ clearInterval(timer); timer = null; }
+  function auto(){
+    if (REDUCED) return;
+    stopAuto();
+    if (!touch.matches) return;
+    focus(side);
+    timer = setInterval(() => { side = side === 'm' ? 'u' : 'm'; focus(side); }, 3600);
+  }
+  touch.addEventListener && touch.addEventListener('change', auto);
+  auto();
+})();
+
+// Children of each page spring in one after another; headings get a crayon underline.
+$$('.wrap').forEach(w => [...w.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 10))));
+$$('.wrap>h2').forEach(h => h.insertAdjacentHTML('beforeend', '<svg class="scribble" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 70 11 110 6 S170 3 197 7"/></svg>'));
 
 /* ───────────────────────── start ───────────────────────── */
 document.documentElement.lang = LANG;
@@ -1061,6 +1220,7 @@ const minStr = isoDate(earliest());
 ['bDate','tFrom','tTo','sStart'].forEach(id => document.getElementById(id).min = minStr);
 try { region = sessionStorage.getItem('murugaaa-region'); } catch(e){}
 syncSub();
+paintNotify();
 show(location.hash.slice(1) || 'welcome');
 </script>
 </body>
